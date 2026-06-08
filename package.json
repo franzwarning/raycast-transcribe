@@ -1,0 +1,123 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "youtube-exact-transcript",
+  "title": "YouTube Exact Transcript",
+  "description": "Generate an exact, verbatim transcript of any YouTube video with Google Gemini. Long videos are transcribed in time-based chunks and stitched back together.",
+  "icon": "extension-icon.png",
+  "author": "george",
+  "categories": ["Productivity", "Media"],
+  "license": "MIT",
+  "commands": [
+    {
+      "name": "transcribe",
+      "title": "Transcribe YouTube Video",
+      "subtitle": "Gemini",
+      "description": "Produce an exact, verbatim transcript of a YouTube video.",
+      "mode": "view",
+      "arguments": [
+        {
+          "name": "url",
+          "placeholder": "YouTube URL (empty = use clipboard)",
+          "type": "text",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "preferences": [
+    {
+      "name": "apiKey",
+      "title": "Google Gemini API Key",
+      "description": "Your Google AI (Gemini) API key. Create one at https://aistudio.google.com/apikey",
+      "type": "password",
+      "required": true
+    },
+    {
+      "name": "model",
+      "title": "Model",
+      "description": "Gemini model used for transcription.",
+      "type": "dropdown",
+      "required": false,
+      "default": "gemini-3.5-flash",
+      "data": [
+        { "title": "Gemini 3.5 Flash (recommended)", "value": "gemini-3.5-flash" },
+        { "title": "Gemini 2.5 Pro (highest quality)", "value": "gemini-2.5-pro" },
+        { "title": "Gemini 2.5 Flash", "value": "gemini-2.5-flash" },
+        { "title": "Gemini 2.5 Flash-Lite (cheapest)", "value": "gemini-2.5-flash-lite" }
+      ]
+    },
+    {
+      "name": "timestamps",
+      "title": "Timestamps",
+      "label": "Include [HH:MM:SS] timestamps",
+      "description": "Prefix transcript lines with absolute timestamps from the start of the video.",
+      "type": "checkbox",
+      "required": false,
+      "default": true
+    },
+    {
+      "name": "diarize",
+      "title": "Speakers",
+      "label": "Label distinct speakers",
+      "description": "Attempt to identify and label different speakers (Speaker 1, Speaker 2, ...).",
+      "type": "checkbox",
+      "required": false,
+      "default": false
+    },
+    {
+      "name": "chunkMinutes",
+      "title": "Chunk Length",
+      "description": "Long videos are split into chunks of this length. Smaller = more reliable on huge videos, but more API calls.",
+      "type": "dropdown",
+      "required": false,
+      "default": "20",
+      "data": [
+        { "title": "10 minutes", "value": "10" },
+        { "title": "15 minutes", "value": "15" },
+        { "title": "20 minutes", "value": "20" },
+        { "title": "30 minutes", "value": "30" }
+      ]
+    },
+    {
+      "name": "concurrency",
+      "title": "Parallel Requests",
+      "description": "How many chunks to transcribe at once. Lower this if you hit rate limits.",
+      "type": "dropdown",
+      "required": false,
+      "default": "3",
+      "data": [
+        { "title": "1 (sequential)", "value": "1" },
+        { "title": "2", "value": "2" },
+        { "title": "3", "value": "3" },
+        { "title": "5", "value": "5" }
+      ]
+    },
+    {
+      "name": "language",
+      "title": "Output Language",
+      "description": "Leave empty to keep the original spoken language, or enter a language (e.g. English, Spanish) to translate the transcript.",
+      "type": "textfield",
+      "required": false,
+      "default": ""
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^1.83.1",
+    "@raycast/utils": "^1.17.0"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^1.0.11",
+    "@types/node": "^22.19.17",
+    "@types/react": "^19.0.10",
+    "eslint": "^8.57.0",
+    "prettier": "^3.3.3",
+    "typescript": "^5.4.5"
+  },
+  "scripts": {
+    "build": "ray build -e dist",
+    "dev": "ray develop",
+    "lint": "ray lint",
+    "fix-lint": "ray lint --fix",
+    "publish": "npx @raycast/api@latest publish"
+  }
+}
